@@ -37,10 +37,10 @@ details div{position:absolute;right:-20px;top:50px;background:var(--ink);padding
 
 .gl .cur{opacity:0}.drape{position:absolute;inset:0;z-index:4;pointer-events:none}.drape canvas{display:block;width:100%;height:100vh;height:100svh}
 .hero{--len:190vh}
-.hero .stage{color:#fff}.stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}/* 터치 기기: 장면을 조금 길게 해서 보통 속도로 내릴 때 여유를 준다 */
-.tch .scene:not(.hero){height:calc(100vh + (var(--len,280vh) - 100vh)*1.3)}
+.hero .stage{color:#fff}.stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}/* 터치 기기: 장면을 길게 해서, 같은 거리를 내려도 애니메이션이 덜 지나가게 한다 */
+.tch .scene:not(.hero){height:calc(100vh + (var(--len,280vh) - 100vh)*1.5)}
 .intro{scroll-snap-type:y mandatory}.intro .stop{scroll-snap-align:start;scroll-snap-stop:always}
-/* 터치 기기에서는 글과 버튼이 첫 화면과 함께 넘어가고, 그동안 영상만 천천히 다가온다 */.tch .hero .htext{transform:none;opacity:1}.tch .hero .shade{opacity:1}.tch .hero .full{transform:none}.tch .vid img,.tch .vid video{scale:calc(1 + var(--p)*.2)}
+/* 터치 기기에서는 글과 버튼이 첫 화면과 함께 넘어가고, 그동안 영상만 천천히 다가온다 */.tch .hero{--len:220vh}.tch .hero .htext{transform:none;opacity:1}.tch .hero .shade{opacity:1}.tch .hero .full{transform:none}.tch .vid img,.tch .vid video{scale:calc(1 + var(--p)*.2)}
 .vid{overflow:hidden;container-type:size}.vid img,.vid video{position:absolute;left:50%;top:50%;translate:-50% -50%;border:0;max-width:none;width:100%;height:100%;object-fit:cover}
 .vid video{opacity:0;transition:opacity .5s;pointer-events:none}.hold .vid video{transition:none}.spot{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1s;will-change:transform;background:radial-gradient(ellipse 24vmax 30vmax at 50% 48%,#ffd9a052,#ffd9a01f 52%,#ffd9a000 72%);animation:spot 2.6s ease-in-out infinite alternate}.hold .spot{opacity:1}@keyframes spot{from{transform:translateX(-24%) rotate(5deg)}to{transform:translateX(24%) rotate(-5deg)}}
 .vid.on video{opacity:1}
@@ -276,12 +276,12 @@ if(!matchMedia('(hover:none) and (pointer:coarse)').matches||matchMedia('(prefer
 if(location.hash||n==='reload'||n==='back_forward')return;
 var off=function(){d.classList.remove('intro')};d.classList.add('intro');setTimeout(off,8000);
 addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))off()},true);
-addEventListener('scroll',function(){if(scrollY>innerHeight*.95)off()},{passive:true})})();
+addEventListener('scroll',function(){if(scrollY>innerHeight*1.25)off()},{passive:true})})();
 </script>
 </head><body>
 <header><a href="#top" aria-label="아트커넥트 처음으로"><img src="img/logo-white.png" alt="ART CONNECT"></a><nav aria-label="주 메뉴"><a href="#bubble">매직버블쇼</a><a href="#balloon">매직벌룬쇼</a><a href="#light">라이트픽쳐쇼</a><a href="#play">마술연극쇼</a><a href="#more">다른 공연</a><a href="#fit">기관별 추천</a><a href="#cast">출연진</a></nav><details><summary>메뉴</summary><div><a href="#bubble">매직버블쇼</a><a href="#balloon">매직벌룬쇼</a><a href="#light">라이트픽쳐쇼</a><a href="#play">마술연극쇼</a><a href="#more">다른 공연</a><a href="#fit">기관별 추천</a><a href="#cast">출연진</a></div></details><a class="btn" href="#ask">공연 문의</a></header>
 <main id="top">
-<section class="scene hero" data-p><i class="stop" style="top:0"></i><i class="stop" style="top:calc(36vh + var(--h))"></i><i class="stop" style="top:calc(90vh + var(--h))"></i><div class="stage"><div class="full vid"><img src="img/hero-video.jpg" alt="붉은 막 앞에서 가방을 여는 마술사와 객석의 아이들"><video id="hv" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-l="img/hero-1080.mp4" data-s="img/hero-720.mp4"></video></div><div class="shade"></div><div class="spot" aria-hidden="true"></div>
+<section class="scene hero" data-p><i class="stop" style="top:0"></i><i class="stop" style="top:calc(36vh + var(--h))"></i><i class="stop" style="top:calc(120vh + var(--h))"></i><div class="stage"><div class="full vid"><img src="img/hero-video.jpg" alt="붉은 막 앞에서 가방을 여는 마술사와 객석의 아이들"><video id="hv" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-l="img/hero-1080.mp4" data-s="img/hero-720.mp4"></video></div><div class="shade"></div><div class="spot" aria-hidden="true"></div>
 <div class="vc" role="group" aria-label="배경 영상"><button type="button" id="vp" aria-label="영상 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button type="button" id="vs" aria-label="소리 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/></svg><span>소리 켜기</span></button></div>
 <div class="htext"><h1>아이들이<br>손을 번쩍<br>드는 공연</h1><p>버블, 벌룬, 라이트, 마술연극까지<br>어린이집, 유치원, 학교로 찾아갑니다</p><a class="btn" href="#ask">공연 문의하기</a></div>
 <div class="cur l"></div><div class="cur r"></div><div class="drape"><canvas aria-hidden="true"></canvas></div><div class="mark"><img src="img/logo-white.png" alt=""></div></div></section>
@@ -595,23 +595,22 @@ if(!still&&!navigator.connection?.saveData){const v=$('#hv'),HR=$('.hero'),V=$('
  v.addEventListener('playing',()=>{v.requestVideoFrameCallback?v.requestVideoFrameCallback(ready):ready();setTimeout(()=>{C.classList.add('on');paint()},tch?2400:4200)},{once:true});v.addEventListener('error',go);play();
  const chk=()=>{const s=see(HR)&&!document.hidden;if(s!==seen){seen=s;if(!held)s?play():v.pause()}};addEventListener('scroll',chk,{passive:true});document.addEventListener('visibilitychange',chk);
  bp.onclick=()=>{held=!held;held?v.pause():play();paint()};bs.onclick=()=>{v.muted=!v.muted;v.volume=.7;if(!v.muted&&held){held=false;play()}paint()}}
-/* 터치 기기: 쓸어 올리면 막이 바로 따라 열리고, 영상이 보인 뒤에는 멈춤을 푼다 */
+/* 터치 기기: 막은 늘 같은 속도로 열리고, 영상이 보인 뒤에는 멈춤을 푼다 */
 if(!still&&an&&document.documentElement.classList.contains('tch')){const R=document.documentElement,HR=$('.hero'),as=HR.getAnimations({subtree:true}).filter(a=>a.animationName!=='spot'),speed=r=>as.forEach(a=>a.updatePlaybackRate(r));let fast=false,down=false,last=0,open=0;
- speed(1.6);const hurry=()=>{if(!fast){fast=true;speed(3)}last=performance.now()};
- ['scroll','touchmove'].forEach(e=>addEventListener(e,hurry,{passive:true}));addEventListener('touchstart',()=>{down=true;if(fast&&scrollY>40)R.classList.remove('intro')},{passive:true});['touchend','touchcancel'].forEach(e=>addEventListener(e,()=>{down=false;last=performance.now()},{passive:true}));
+ speed(2.4);const hurry=()=>{fast=true;last=performance.now()};
+ ['scroll','touchmove'].forEach(e=>addEventListener(e,hurry,{passive:true}));addEventListener('touchstart',()=>{down=true;if(fast&&scrollY>40&&(an.currentTime??9e3)>=3000)R.classList.remove('intro')},{passive:true});['touchend','touchcancel'].forEach(e=>addEventListener(e,()=>{down=false;last=performance.now()},{passive:true}));
  (function free(){if(!R.classList.contains('intro'))return;const n=performance.now();if(!open&&(an.currentTime??9e3)>=3500)open=n;
   if(open&&!down&&n-last>140&&n-open>250)return R.classList.remove('intro');requestAnimationFrame(free)})()}
-let shift=0;const size=()=>{shift=Math.max(0,track.scrollWidth-innerWidth);if(!still)reel.style.height=shift*1.05+innerHeight+'px'};
-/* 터치 기기: 스크롤은 절대 붙잡지 않는다. 보통 속도로 내리면 애니메이션이 1.2~2.4초에 걸쳐 여유 있게 따라오고,
-   빨리 넘기면 장면이 화면을 떠나기 전에 끝나도록 그만큼 빨라진다 */
-const TCH=document.documentElement.classList.contains('tch'),secsOf=n=>Math.min(2.4,Math.max(1.2,n*.8)),
- /* room: 장면이 떠나기까지 남은 거리(px), vel: 스크롤 속도(px/초) */
- chase=(c,v,T,dt,room,vel)=>{const m=dt*Math.max(room<-8?3/T:1/T,vel>0?(1-c)*vel/Math.max(room,80):0);return Math.abs(v-c)<.0004?v:c+Math.max(-m,Math.min(m,(v-c)*(1-Math.exp(-dt*10))))},
- speedo=()=>{let y0=null,vel=0;return(y,H,dt)=>{const d=y0===null?0:y-y0,jump=Math.abs(d)>H*1.2;y0=y;vel=jump?0:vel*.6+Math.max(-7e3,Math.min(7e3,d/dt))*.4;return[vel,jump]}};
-function put(s,v){s.cur=v;s.el.style.setProperty('--p',v.toFixed(4));if(s.el===lit)lit.classList.toggle('off',v>.11);if(s.el===reel&&!still)track.style.transform=`translate3d(${-v*shift}px,0,0)`}
-let busy=false,was=0;const pageV=speedo();function tick(t){const dt=Math.min(.05,Math.max(.004,(t-was)/1000));was=t;if(busy)return requestAnimationFrame(tick);const[vel,jump]=TCH?pageV(scrollY,innerHeight,dt):[0,false];for(const s of secs){const r=s.el.getBoundingClientRect(),h=innerHeight;if(s.cur>=0&&(r.bottom<-h||r.top>h*2))continue;
-  const B=r.height-h,v=s.pin?cl(-r.top/Math.max(1,B)):cl((h*.95-r.top)/(h*.85));
-  if(TCH){const T=secsOf(s.pin?B/h:1.6),n=s.cur<0||jump||r.bottom<=0||r.top>=h?v:chase(s.cur,v,T,dt,s.pin?r.bottom-h:h,vel);if(n!==s.cur)put(s,n);continue}
+/* 터치 기기: 애니메이션은 스크롤한 만큼만 움직인다. 저절로 돌거나 빨라지지 않고, 스프링처럼 부드럽게 출발하고 멈춘다 */
+const TCH=document.documentElement.classList.contains('tch'),REST=.93,
+ glide=(o,c,v,dt)=>{const W=12,x=c-v,k=((o.w||0)+W*x)*dt,e=Math.exp(-W*dt);o.w=((o.w||0)-W*k)*e;const n=v+(x+k)*e;if(Math.abs(n-v)<.0002&&Math.abs(o.w)<.002){o.w=0;return v}return cl(n)},
+ /* 메뉴로 건너뛴 경우에는 중간을 훑지 않고 바로 그 자리의 모습을 보인다 */
+ leap=()=>{let y0=null;return(y,H)=>{const j=y0!==null&&Math.abs(y-y0)>H*1.2;y0=y;return j}};
+let shift=0;const size=()=>{shift=Math.max(0,track.scrollWidth-innerWidth);if(!still)reel.style.height=shift*(TCH?1.4:1.05)+innerHeight+'px'};
+const HERO=$('.hero');function put(s,v){s.cur=v;s.el.style.setProperty('--p',v.toFixed(4));if(s.el===lit)lit.classList.toggle('off',v>.11);if(s.el===reel&&!still)track.style.transform=`translate3d(${-v*shift}px,0,0)`}
+let busy=false,was=0;const pageLeap=leap();function tick(t){const dt=Math.min(.05,Math.max(.004,(t-was)/1000));was=t;if(busy)return requestAnimationFrame(tick);const jump=TCH&&pageLeap(scrollY,innerHeight);for(const s of secs){const r=s.el.getBoundingClientRect(),h=innerHeight;if(s.cur>=0&&(r.bottom<-h||r.top>h*2))continue;
+  const v=s.pin?TCH?cl(-r.top/Math.max(1,(r.height-(s.st??=$('.stage',s.el)).offsetHeight)*(s.el===HERO?1:REST))):cl(-r.top/Math.max(1,r.height-h)):cl((h*.95-r.top)/(h*.85));
+  if(TCH){const off=s.cur<0||jump||r.bottom<=0||r.top>=h;if(off)s.w=0;const n=off?v:glide(s,s.cur,v,dt);if(n!==s.cur)put(s,n);continue}
   if(s.cur<0||Math.abs(v-s.cur)<.0004){if(v!==s.cur)put(s,v)}else put(s,s.cur+(v-s.cur)*.16)}
  veil(t);if(see(MG))magic(t);if(see(BS))blow(t);if(see(lit))wheels(secs.find(s=>s.el===lit).cur,t);if(see(bub))bubbles(t);requestAnimationFrame(tick)}
 if(still){document.documentElement.classList.add('still');secs.forEach(s=>put(s,s.el.matches('.hero')?0:1));veil(0);addEventListener('scroll',()=>veil(0),{passive:true})}else{size();addEventListener('resize',size);addEventListener('load',size);$$('img',track).forEach(i=>i.addEventListener('load',size));requestAnimationFrame(tick)}
@@ -777,8 +776,8 @@ DV.circus=()=>{const c=$('#d-circus canvas'),im=$('#d-circus .full'),x=c.getCont
 
 /* 열고 닫기, 스크롤 */
 let cur=null;const RUN={};
-for(const d of $$('.dv')){const key=d.id.slice(2),sc=$('.dvs',d),SE=$$('.scene',d).map(e=>({e,v:-1})),cd=$('.cards',d);let raf=0,go=null,pt=0;const dvV=speedo();
- const loop=t=>{const H=sc.clientHeight,y=sc.scrollTop,dt=Math.min(.05,Math.max(.004,(t-pt)/1000)),[vel,jump]=TCH?dvV(y,H,dt):[0,false];pt=t;SE.forEach((o,i)=>{const a=o.e.offsetTop,h=o.e.offsetHeight;if(o.v>=0&&(a>y+H*1.2||a+h<y-H*.2))return;const B=h-H,v=cl((y-a)/Math.max(1,B)),T=secsOf(B/H);if(TCH){o.v=o.v<0||jump||a>=y+H||a+h<=y?v:chase(o.v,v,T,dt,a+h-y-H,vel)}else o.v=o.v<0||Math.abs(v-o.v)<.0004?v:o.v+(v-o.v)*.16;o.e.style.setProperty('--p',o.v.toFixed(4));if(a<y+H&&a+h>y&&go[i])try{go[i](o.v,t)}catch(e){console.error(e);go[i]=null}});raf=requestAnimationFrame(loop)};
+for(const d of $$('.dv')){const key=d.id.slice(2),sc=$('.dvs',d),SE=$$('.scene',d).map(e=>({e,v:-1})),cd=$('.cards',d);let raf=0,go=null,pt=0;const dvLeap=leap();
+ const loop=t=>{const H=sc.clientHeight,y=sc.scrollTop,dt=Math.min(.05,Math.max(.004,(t-pt)/1000)),jump=TCH&&dvLeap(y,H);pt=t;SE.forEach((o,i)=>{const a=o.e.offsetTop,h=o.e.offsetHeight;if(o.v>=0&&(a>y+H*1.2||a+h<y-H*.2))return;const v=cl((y-a)/Math.max(1,(h-H)*(TCH?REST:1)));if(TCH){const off=o.v<0||jump||a>=y+H||a+h<=y;if(off)o.w=0;o.v=off?v:glide(o,o.v,v,dt)}else o.v=o.v<0||Math.abs(v-o.v)<.0004?v:o.v+(v-o.v)*.16;o.e.style.setProperty('--p',o.v.toFixed(4));if(a<y+H&&a+h>y&&go[i])try{go[i](o.v,t)}catch(e){console.error(e);go[i]=null}});raf=requestAnimationFrame(loop)};
  if(cd)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){cd.classList.add('in');o.disconnect()}},{root:sc,threshold:.12}).observe(cd);
  RUN[d.id]={open(){d.showModal();busy=true;sc.scrollTop=0;sc.focus({preventScroll:true});cur=d;if(still){SE.forEach(o=>o.e.style.setProperty('--p',1));return}SE.forEach(o=>o.v=-1);if(!go){try{go=[DV[key]?.()||[]].flat()}catch(e){console.error(e);go=[]}}cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)},shut(){cancelAnimationFrame(raf);$$('video',d).forEach(v=>v.pause());if(d.open)d.close();busy=false;if(cur===d)cur=null}};
  d.addEventListener('cancel',e=>{e.preventDefault();leave()});$('.x',d).addEventListener('click',()=>leave());
